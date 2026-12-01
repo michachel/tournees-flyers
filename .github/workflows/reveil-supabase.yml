@@ -1,0 +1,18 @@
+# Réveille la base Supabase chaque nuit (vers 3 h, heure de Paris) pour éviter la mise en veille du projet gratuit.
+# Rien à modifier : l'adresse et la clé publique sont lues dans config.js.
+name: Réveil de la base
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 2 h 17 UTC = 3 h 17 en hiver, 4 h 17 en été
+  workflow_dispatch: {}      # bouton « Run workflow » pour tester à la main
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Appel de la base
+        run: |
+          URL=$(grep -oE 'supabaseUrl: *"[^"]+"' config.js | sed -E 's/.*"([^"]+)"/\1/')
+          KEY=$(grep -oE 'supabaseAnonKey: *"[^"]+"' config.js | sed -E 's/.*"([^"]+)"/\1/')
+          curl -sS --fail -X POST "$URL/rest/v1/rpc/flyers_ping" \
+            -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{}'
