@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#16795a">
 <title>Tournées flyers Cépet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -133,13 +136,67 @@ body[data-mode=elu] nav.tabs button[data-v=set],body[data-mode=elu] #campPick,bo
 .eluBar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);margin-top:6px}
 .code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.05rem;letter-spacing:.08em;font-weight:700}
 .who{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ---------- habillage moderne ---------- */
+:root{--accent:#16795a;--accent2:#0f5f8a;--done:#16795a;--r:16px;--shadow:0 1px 2px rgba(16,40,30,.06),0 6px 20px rgba(16,40,30,.08);--bg:#eef2ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#4fbf8b;--accent2:#5aa9d6;--done:#4fbf8b;--bg:#0f1512;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--accent:#4fbf8b;--accent2:#5aa9d6;--done:#4fbf8b;--bg:#0f1512;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35)}
+body{font-size:15.5px}
+.wrap{padding-top:0;gap:14px}
+header.top{margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px;
+  background:linear-gradient(135deg,#0e5a43 0%,#16795a 45%,#0f5f8a 100%);color:#fff;border-radius:0 0 24px 24px;box-shadow:0 8px 24px rgba(14,90,67,.25);gap:12px}
+@media (min-width:792px){header.top{margin:0;border-radius:0 0 24px 24px}}
+.brand{align-items:center;justify-content:flex-start;gap:12px;flex-wrap:nowrap}
+.bt{display:flex;flex-direction:column;min-width:0}
+.brand small,.lghead small{color:inherit;opacity:.85;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.brand h1{font-size:1.75rem;color:#fff}
+.logo{flex:none;width:48px;height:48px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.18);position:relative}
+.logo img{width:100%;height:100%;object-fit:contain;padding:4px;position:absolute;inset:0;background:#fff}
+.logo:has(img){background:transparent;box-shadow:none;border:0!important;width:52px;height:60px;border-radius:0}
+.logo:has(img) b{display:none}
+.logo:has(img) img{padding:0;background:transparent;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.logo b{font-family:var(--display);font-size:1.7rem;color:#16795a;line-height:1}
+header.top label.f{color:rgba(255,255,255,.85)}
+header.top select{background:rgba(255,255,255,.96);border:0;border-radius:12px;min-height:44px;color:#14261d;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+header.top .eluBar{color:rgba(255,255,255,.9);margin-top:0}
+header.top .eluBar button{color:#fff;border-color:rgba(255,255,255,.5)}
+.card,.list{border:0;box-shadow:var(--shadow);border-radius:var(--r)}
+.card{padding:16px}
+.mapbox{border:0;box-shadow:var(--shadow);border-radius:var(--r)}
+.mapbox.full{border-radius:0}
+button{border-radius:12px;min-height:40px;transition:transform .08s,background .15s}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 70%,var(--accent2)));border:0;box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 35%,transparent)}
+button.sm{min-height:34px;border-radius:10px}
+select,input[type=text],input[type=email],input[type=password],textarea{border-radius:12px}
+.bar{height:12px;border-radius:999px;background:color-mix(in srgb,var(--line) 80%,transparent)}
+.bar>span{border-radius:999px}
+.chip{padding:7px 14px;font-weight:600}
+.item{padding:12px 14px}
+.chk{border-radius:10px}
+.num{border-radius:10px}
+nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));border:0;border-radius:20px;padding:6px;box-shadow:0 8px 28px rgba(0,0,0,.16);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.88rem;padding:6px 4px;border-radius:14px;min-height:52px}
+nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:#fff;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--accent2)))}
+body[data-mode=elu] nav.tabs .in{grid-template-columns:repeat(2,1fr)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs button[aria-current="page"],:root:not([data-theme="light"]) button.primary{color:#0b1a12}}
+:root[data-theme="dark"] nav.tabs button[aria-current="page"],:root[data-theme="dark"] button.primary{color:#0b1a12}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px));border-radius:12px}
+.sheet{border-radius:22px 22px 0 0;border:0;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.login{background:linear-gradient(160deg,#0e5a43 0%,#16795a 50%,#0f5f8a 100%)}
+.login .card{border-radius:24px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.lghead{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.lghead h1{margin:0}
+.lghead .logo{box-shadow:0 2px 8px rgba(0,0,0,.12);border:1px solid var(--line)}
+.lghead .logo:has(img){box-shadow:none;border:0}
 </style>
 </head>
 <body>
 <div class="login" id="login" hidden>
   <div class="card">
-    <h1>Tournées flyers</h1>
-    <div class="note">Cépet · réservé aux élus</div>
+    <div class="lghead"><span class="logo"><img src="logo.png" alt="" onerror="this.remove()"><b aria-hidden="true">C</b></span><div><small>Mairie de Cépet</small><h1>Tournées flyers</h1></div></div>
+    <div class="note">Distribution des flyers · réservé aux élus</div>
     <div id="lgElu">
       <p>Pour accéder à la tournée, <b>touchez le lien envoyé par la mairie</b> (SMS ou groupe des élus).</p>
       <p class="note">Si le lien ne marche plus, la campagne est terminée ou le lien a été changé : demandez le nouveau.</p>
@@ -156,15 +213,15 @@ body[data-mode=elu] nav.tabs button[data-v=set],body[data-mode=elu] #campPick,bo
 </div>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><h1>Tournées flyers</h1><small>Cépet · boîtes aux lettres</small></div>
+    <div class="brand"><span class="logo"><img src="logo.png" alt="" onerror="this.remove()"><b aria-hidden="true">C</b></span><div class="bt"><small>Mairie de Cépet</small><h1>Tournées flyers</h1></div></div>
     <div class="pickers">
       <label class="f" id="campPick">Campagne<select id="campSel"></select></label>
       <label class="f">Mon groupe<select id="groupSel"></select></label>
     </div>
     <div class="eluBar eluOnly"><span id="eluCamp"></span><button class="ghost sm" type="button" onclick="flyersLogout()">Quitter</button></div>
+  </header>
     <div id="netStatus" class="banner" hidden></div>
     <div id="status" class="banner" hidden></div>
-  </header>
 
   <section id="v-tour" class="view">
     <div class="mapbox" id="homeMap"></div>
@@ -265,9 +322,9 @@ body[data-mode=elu] nav.tabs button[data-v=set],body[data-mode=elu] #campPick,bo
 
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn"></div></div>
 <nav class="tabs"><div class="in">
-  <button data-v="tour" aria-current="page">Tournée</button>
-  <button data-v="prog">Avancement</button>
-  <button data-v="set">Réglages</button>
+  <button data-v="tour" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Zm0 0v14m6-12v14"/></svg>Tournée</button>
+  <button data-v="prog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>Avancement</button>
+  <button data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10m4 0h2M4 12h4m4 0h8M4 18h12m4 0h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Réglages</button>
 </div></nav>
 <div class="toast" id="toast" hidden></div>
 
